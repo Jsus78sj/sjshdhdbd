@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوكيل — متابعة حيّة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="gate" class="gate" hidden>
+  <form id="authForm" class="gate-box">
+    <h1>الوكيل</h1>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-mode="login" role="tab">دخول</button>
+      <button type="button" class="tab" id="tabRegister" data-mode="register" role="tab">حساب جديد</button>
+    </div>
+    <input id="authUser" name="username" autocomplete="username" dir="ltr" placeholder="اسم المستخدم" maxlength="32" required>
+    <input id="authPass" name="password" type="password" autocomplete="current-password" dir="ltr" placeholder="كلمة السر" maxlength="128" required>
+    <input id="authInvite" name="invite" type="password" autocomplete="off" dir="ltr" placeholder="رمز الدعوة" hidden>
+    <div class="gate-hint" id="authHint" hidden>اسم المستخدم: حروف إنجليزية صغيرة وأرقام (3–32) · كلمة السر 8 أحرف فأكثر</div>
+    <button class="btn primary" type="submit" id="authBtn">دخول</button>
+    <div id="gateErr" class="gate-err" role="alert"></div>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="side-head">
+      <div class="brand"><span class="brand-dot"></span>الوكيل</div>
+      <button class="icon-btn only-mobile" id="closeSide" aria-label="إغلاق">✕</button>
+    </div>
+    <button class="btn primary wide" id="newChat">＋ محادثة جديدة</button>
+    <div class="side-label">محادثاتك</div>
+    <ul class="convs" id="convs"></ul>
+    <div class="side-user">
+      <span class="side-user-name" id="userName"></span>
+      <button class="btn sm" id="logoutBtn" type="button">خروج</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn only-mobile" id="openSide" aria-label="القائمة">☰</button>
+      <div class="top-title" id="title">محادثة جديدة</div>
+      <button class="btn sm" id="resumeBtn" type="button" hidden title="متابعة رد جارٍ في هذه المحادثة">🔄 متابعة</button>
+      <div class="top-status" id="statusBox" hidden>
+        <span class="pulse"></span><span id="statusText">يعمل…</span><span id="timer" class="mono">0:00</span>
+      </div>
+    </header>
+    <div class="progress" id="progress" role="progressbar" aria-label="تقدّم البناء" aria-valuemin="0" aria-valuemax="100" hidden><div class="bar" id="bar"></div></div>
+
+    <section class="feed" id="feed" aria-live="polite">
+      <div class="empty" id="empty">
+        <div class="empty-mark">⌘</div>
+        <h2>اطلب أي شيء وتابع الوكيل لحظة بلحظة</h2>
+        <p>تفكيره، أوامره، مخرجاتها، والملفات الجاهزة للتحميل — كلها تظهر هنا أثناء العمل.</p>
+        <div class="chips">
+          <button class="chip" data-q="اعمل لي تطبيق أندرويد آلة حاسبة وابعتلي ملف APK">تطبيق آلة حاسبة APK</button>
+          <button class="chip" data-q="اعمل لي تطبيق أندرويد لقائمة مهام بسيطة وابعتلي ملف APK">تطبيق قائمة مهام</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="composer">
+      <div class="attach" id="attach" hidden>
+        <span class="attach-name" id="attachName"></span>
+        <button class="icon-btn" id="attachRemove" aria-label="إزالة الملف">✕</button>
+      </div>
+      <form class="composer-row" id="form">
+        <input type="file" id="file" hidden>
+        <button type="button" class="icon-btn lg" id="attachBtn" aria-label="إرفاق ملف" title="إرفاق ملف">📎</button>
+        <textarea id="input" rows="1" placeholder="اكتب طلبك…" title="Enter للإرسال — Shift+Enter لسطر جديد"></textarea>
+        <button type="submit" class="btn primary send" id="sendBtn">إرسال</button>
+        <button type="button" class="btn danger send" id="stopBtn" hidden>إيقاف المتابعة</button>
+      </form>
+    </footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

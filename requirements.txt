@@ -1,0 +1,4 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# اختيارية: تشفير اعتماد حساب الخدمة (JWT) داخل قاعدة البيانات عند تعيين DATA_KEY
+cryptography>=42
